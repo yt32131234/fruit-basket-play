@@ -112,6 +112,16 @@ aside>div{font-size:16px}
 .success #feedback{color:var(--leaf)}
 .success .pick{box-shadow:none;border-color:transparent;background:#f5f4e9}
 .success .pick img{opacity:.48}
+.check-row{display:flex;justify-content:center;align-items:center;gap:20px;margin:18px auto 0}
+.check-row button{display:flex;gap:8px;align-items:center;justify-content:center;border-radius:var(--radius-pill);padding:10px 24px;font-size:20px}
+.take-out{min-height:58px;background:#edf4e2;border:2px solid #cfdfbd}
+.take-out:disabled{color:#687663;background:#f1f1e9;border-color:#e6e6d9}
+.confirm-count{min-height:72px;min-width:208px;background:linear-gradient(#41875b,#2f704a);color:white;box-shadow:0 5px #1d4f34}
+.confirm-count svg,.steps .example svg{stroke-width:3}
+.counting #feedback{min-height:38px;margin-top:8px}
+.counting .tray{max-width:272px}
+.counting .cue{margin-bottom:6px}
+.counting{padding-block:12px 8px}
 .choice{width:46%;min-height:230px;padding:16px;background:#fffae8}
 .choice .host{width:54px;margin-bottom:-32px}
 .share .choice .basket{max-width:230px}
@@ -197,6 +207,15 @@ li{margin:12px 0}
  .number{font-size:88px}
  #basketCount,.choice>span:last-child:not(.basket){font-size:20px;margin:0}
  #feedback{font-size:16px;min-height:60px;gap:6px}
+ .check-row{gap:10px;margin-top:16px}
+ .check-row button{padding:8px 10px;gap:4px;font-size:17px}
+ .check-row .take-out{min-height:56px;min-width:40%}
+ .check-row .confirm-count{min-width:48%;font-size:20px}
+ .counting .tray{max-width:194px}
+ .counting .pick{min-height:126px;width:180px}
+ .counting .pick .pile{width:72%}
+ .counting #feedback{min-height:44px}
+ .counting .actions{gap:8px}
  #sharePile{width:min(88%,300px)}
  dialog{padding:24px 16px}
 }
@@ -204,6 +223,9 @@ li{margin:12px 0}
  .tray{width:168px}.pick{min-height:110px}.pick .pile{width:60%}
  .progress{margin:6px auto}.prompt{padding:6px}.board{padding-top:8px}
  .actions{gap:6px}#feedback{min-height:42px}
+ .counting .pick{min-height:96px;width:150px}
+ .counting .tray{max-width:148px}
+ .check-row .take-out{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}

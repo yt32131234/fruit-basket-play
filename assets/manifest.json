@@ -2,6 +2,30 @@
   "version": 1,
   "assets": [
     {
+      "path": "audio/en-capacity.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "4721031298b659a0637931b8e6a10f9803fe9aa45062bd7bf858f772f37ce5a1"
+      }
+    },
+    {
+      "path": "audio/en-checkHint.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "b64507e2430502bd4e4e316bcd6d84ca50fc89853d2346f80b22e1099ecc42df"
+      }
+    },
+    {
       "path": "audio/en-compare.mp3",
       "kind": "audio",
       "source": {
@@ -154,7 +178,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Zira Desktop",
-        "sha256": "0a3677646e6e54e714e36a96c3352e8fb00c16300071100c2a98d88ad92ca71f"
+        "sha256": "0e91d3f5883fb16194bbe73a8e06bd6b3279a60557c43844ce93c684d3697c26"
       }
     },
     {
@@ -166,7 +190,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Zira Desktop",
-        "sha256": "f3f9a935ea914ded2065c5c0fb5a13c67cd13fdee22a133b8880815e08b338f1"
+        "sha256": "ff7271524f0e769ec50b5044bf1e2fb2901654cec2ea0a9c2b7357f6a02f98a1"
       }
     },
     {
@@ -178,7 +202,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Zira Desktop",
-        "sha256": "74f007f3bbdb2d19397dd24ab3cb5886a4b176efe5ffa3534f8b888ca8849caa"
+        "sha256": "12d2b628e732815705cd6eea7aaf7c919aab3c91059fb6efc0495f96499064ed"
       }
     },
     {
@@ -190,7 +214,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Zira Desktop",
-        "sha256": "1514ad6a55ae62933cb25cea6fc0caa10b6f2a31268250a5a506c8097715dad2"
+        "sha256": "5c05d31a39a85105fcfacd8c95b25d9090b84e24de7d142d48cf6340849329dc"
       }
     },
     {
@@ -746,6 +770,18 @@
       }
     },
     {
+      "path": "audio/en-full.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "67ce29530c6afad1ebd1d854fa0a728c52c6242584a96d5c7c573c41709da8a3"
+      }
+    },
+    {
       "path": "audio/en-hint.mp3",
       "kind": "audio",
       "source": {
@@ -947,6 +983,18 @@
         "tool": "Windows SAPI",
         "voice": "Microsoft Zira Desktop",
         "sha256": "2d00df18ee57b474d07c110f283fd0f8a5d46246c5f2eafbcbf2961dacbe7457"
+      }
+    },
+    {
+      "path": "audio/en-n0.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "b6581ec71162ec851958971c18086fa2d4f38f31d2afe565b9c7b64d512d4fe5"
       }
     },
     {
@@ -1466,6 +1514,30 @@
       }
     },
     {
+      "path": "audio/en-tooFew.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "919a92a21107f4a4d362dc2139c1b24a585ba9ce9df8355b53a5b14a95fd9b92"
+      }
+    },
+    {
+      "path": "audio/en-tooMany.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Zira Desktop",
+        "sha256": "569fdb0a6b4d860a53fab3f209aa1c2704a2fbdedb7c333bc42bfcea3c1eeea0"
+      }
+    },
+    {
       "path": "audio/en-wrong10-9.mp3",
       "kind": "audio",
       "source": {
@@ -1605,6 +1677,30 @@
         "license": "MIT",
         "tool": "Procedural tone in tools/encode.py",
         "sha256": "eed9ca67980ebac1732a80cfdf867905cd3df7b8cd07e9fd02922c432d6f2009"
+      }
+    },
+    {
+      "path": "audio/zh-CN-capacity.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "df9926f88d2574162147f6f5a0ef92958e0a45408c3d0b5770d7091643fb2646"
+      }
+    },
+    {
+      "path": "audio/zh-CN-checkHint.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "57439aba4da47cd234f1ddc693732fd3908a77e924e7d603af96b1c6b827a6fa"
       }
     },
     {
@@ -1760,7 +1856,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
-        "sha256": "4c5a03f68d515ca82b87b8042198d2033bd2eb230e4b0691c826b3e1e8b97856"
+        "sha256": "0ea9ee9f01aa04a14b6c472bc70bb2cc768d80e671f3e303783137e3ccbfbd44"
       }
     },
     {
@@ -1772,7 +1868,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
-        "sha256": "f7ca4fef8bc33929fd34605f94310018486389324b300077d2d0ac1388a105fe"
+        "sha256": "519a03d0c8b94305f59ff55254d1d41e56ea7797e331c4b0e02f3c3905be6d47"
       }
     },
     {
@@ -1784,7 +1880,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
-        "sha256": "fdb4e892f0e07515660c92e75965170ae79904e1c662ad97588ca8109d448a18"
+        "sha256": "efa09e8ba41965fb6d5d49ec618b23d5d93254ce3f6a8410e2c6d0857a260529"
       }
     },
     {
@@ -1796,7 +1892,7 @@
         "license": "MIT",
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
-        "sha256": "1e632509d74e08ec239ff8f6af1da45603895eefb948a544b3b6dca8caa755a6"
+        "sha256": "8842eca280359b3c01d3e79f861a952982a61002ab11d9eb43b1cebb99f19a86"
       }
     },
     {
@@ -2352,6 +2448,18 @@
       }
     },
     {
+      "path": "audio/zh-CN-full.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "41faed2ac8d73d8fcf26a661b0134b9965e8dd49c7726ccec9c059b7e173423f"
+      }
+    },
+    {
       "path": "audio/zh-CN-hint.mp3",
       "kind": "audio",
       "source": {
@@ -2553,6 +2661,18 @@
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
         "sha256": "8028235830a8c0a6ffd6659d8251d6ccc37728efbad95e48d2d96c300eac5106"
+      }
+    },
+    {
+      "path": "audio/zh-CN-n0.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "993e9eebe640193cbdea5c4c60cfc187190698ef91e2eeb3896a9555a4057d7b"
       }
     },
     {
@@ -3069,6 +3189,30 @@
         "tool": "Windows SAPI",
         "voice": "Microsoft Huihui Desktop",
         "sha256": "c1f453722075f01ae8629f0ed2a37854638675bf2af793f1b6b9647abbc91a36"
+      }
+    },
+    {
+      "path": "audio/zh-CN-tooFew.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "6058046f101a80f9f0100f618c86e94b667ba87a66277167e0ed1212029d80ba"
+      }
+    },
+    {
+      "path": "audio/zh-CN-tooMany.mp3",
+      "kind": "audio",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "Windows SAPI",
+        "voice": "Microsoft Huihui Desktop",
+        "sha256": "14d5d3233a900d73523e890948c6c62494cf4114ac18466e5c9d9822a528ace6"
       }
     },
     {

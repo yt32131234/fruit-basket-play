@@ -19,16 +19,34 @@ export function validateContent(list=ORCHARDS){
   }))
 }
 
-function begin(orchardId,group,index){
-  const orchard=ORCHARDS.find(o=>o.id===orchardId),tasks=orchard[group],task=tasks[index]
+// Five items have only 120 permutations. Exclude runs like 1,2,3 or 5,4,3.
+function mixedOrders(prefix,remaining){
+  if(!remaining.length)return [prefix]
+  return remaining.flatMap(i=>{
+    const last=prefix.at(-1),prev=prefix.at(-2)
+    if(Math.abs(i-last)===1 && i-last===last-prev)return []
+    return mixedOrders([...prefix,i],remaining.filter(n=>n!==i))
+  })
+}
+const orders=mixedOrders([],Array.from({length:GROUP_SIZE},(_,i)=>i))
+export const CAPACITY=10
+function begin(orchardId,group,index,tasks){
+  const orchard=ORCHARDS.find(o=>o.id===orchardId),task=tasks[index]
   return {orchardId,group,index,tasks,mode:orchard.mode,placed:task.start??0,completed:false,
     compare:task.left?{...task,attempts:0,firstCorrect:null}:null,
     share:task.total?{left:0,right:0,remaining:task.total,rejected:0}:null,hint:null,side:null}
 }
-export const createRound=(id,group='base')=>begin(id,group,0)
+export function createRound(id,group='base',previousFirst,draw=0){
+  const source=ORCHARDS.find(o=>o.id===id)[group]
+  const choices=orders.filter(order=>order[0]!==previousFirst)
+  // The introductory apple set has a reproducible, mixed difficulty curve.
+  const order=id==='apple'&&group==='base'&&previousFirst===undefined
+    ? [1,3,2,4,0] : choices[Math.floor(draw*choices.length)]
+  return begin(id,group,0,order.map(i=>source[i]))
+}
 export function nextRound(r){
   if(!r.completed) return r
-  return r.index+1===GROUP_SIZE?null:begin(r.orchardId,r.group,r.index+1)
+  return r.index+1===GROUP_SIZE?null:begin(r.orchardId,r.group,r.index+1,r.tasks)
 }
 
 export function applyAction(round,task,{type,side}){
@@ -57,9 +75,14 @@ export function applyAction(round,task,{type,side}){
     share.rejected=0
     return done({share,side},!share.remaining&&share.left===share.right,'shareDone')
   }
-  if(type!=='add') return ignore
-  const placed=round.placed+1
-  return done({placed},placed===task.target,'full')
+  if(type==='submit'){
+    if(round.placed===task.target)return done({},true,'full')
+    return {round,outcome:'wrong',feedbackKey:round.placed<task.target?'tooFew':'tooMany'}
+  }
+  if(type==='remove'&&round.placed>(task.start??0))return done({placed:round.placed-1},false)
+  if(type!=='add')return ignore
+  if(round.placed>=CAPACITY)return {...ignore,feedbackKey:'capacity'}
+  return done({placed:round.placed+1},false)
 }
 
 export const initialSave=()=>({version:1,lang:'zh-CN',soundOn:true,unlocked:['apple'],badges:[],plusDone:[]})

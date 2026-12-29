@@ -4,6 +4,17 @@ import * as audio from './audio.js'
 
 const app=document.querySelector('#app')
 const key='fruit-basket.save.v1'
+const orderKey='fruit-basket.first-task.v1'
+let firstTasks={}
+try{firstTasks=JSON.parse(localStorage.getItem(orderKey))||{}}catch{}
+function startGroup(id,group='base'){
+  const name=id+'-'+group
+  const round=createRound(id,group,firstTasks[name],Math.random())
+  const source=orchards.find(o=>o.id===id)[group]
+  firstTasks={...firstTasks,[name]:source.indexOf(round.tasks[0])}
+  try{localStorage.setItem(orderKey,JSON.stringify(firstTasks))}catch{}
+  return round
+}
 const languages=['zh-CN','en']
 const dict=Object.fromEntries(await Promise.all(languages.map(async lang=>
   [lang,await (await fetch('./i18n/'+lang+'.json')).json()])))
@@ -32,7 +43,7 @@ const icon=name=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{
   mute:'M3 9v6h4l5 4V5L7 9H3 M16 9l6 6m0 -6l-6 6',
   gear:'M9 4l1-2h4l1 2 2 1 2-.3 2 3.5-1.5 2v3.6l1.5 2-2 3.5-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2-3.5 1.5-2v-3.6L3 8.2l2-3.5L7 5Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
   back:'M11 5l-7 7 7 7M4 12h16',lock:'M5 11h14v10H5z M8 11V7a4 4 0 1 1 8 0v4 M12 15v2',
-  close:'M6 6l12 12M6 18L18 6',ok:'M4 13l5 5L20 6',again:'M4 11a8 8 0 1 1 2 7M4 4v7h7',
+  close:'M6 6l12 12M6 18L18 6',ok:'M4 13l5 5L20 6',again:'M4 11a8 8 0 1 1 2 7M4 4v7h7',minus:'M4 12h16',
   sprout:'M12 22V11Q3 12 2 4Q11 3 12 11Q13 2 22 2Q22 11 12 11'
 }[name]}"/></svg>`
 function btn(id,content,cls='',label='',disabled=false,extra=''){
@@ -78,7 +89,7 @@ function map(){
 function demo(){
   const m=r.mode
   const first={listen:icon('volume'),numeral:'3',dots:dots(3),fill:dots(2,5),compare:basket(1),share:pile(2)}[m]
-  const examples=[first,m==='compare'?basket(3):fruit(),m==='share'?basket(1)+basket(1):basket(m==='fill'?5:3)]
+  const examples=[first,m==='compare'?basket(3):fruit(),m==='share'?basket(1)+basket(1):m==='compare'?basket(3):icon('ok')]
   return `<section class="panel demo">${host()}<h1>${t('title-'+r.orchardId)}</h1><p>${t('demo-'+m)}</p>
    <div class="steps">${t(m+'Steps').split(',').map((s,i)=>`<div><div class="example">${examples[i]}</div>${s}</div>`).join('')}</div>
    ${primary('demoDoneBtn','demoDone')}</section>`
@@ -98,14 +109,19 @@ function play(){
   if(m==='dots'||(m==='listen'&&silent()))cue=dots(target)
   if(m==='fill')cue=dots(placed,target)
   if(r.share)cue=`<span id="sharePile">${pile(r.share.remaining)}</span>`
-  const items=r.compare||r.share?choices():
+  const counting=!r.compare&&!r.share
+  const items=!counting?choices():
     `<div class="tray">${basket(placed)}<p id="basketCount">${t('count',{k:placed})}</p></div>
      ${btn('fruitButton',pile(3)+(completed?'':`<span>${t('add')}</span>`),'pick',t('add'),completed)}`
   return `<section class="play ${m==='dots'?'dot-game':m}">
     <div class="progress">${t('progress',{n:r.index+1})}${leaves(r.index+Number(completed))}</div>
     <div class="prompt">${host()}<h1>${completed?t('title-'+r.orchardId):t(m)}</h1>${btn('promptAudioBtn',icon(silent()?'mute':'volume'),'tool',t('repeat'),completed)}</div>
-    <div class="panel board ${completed?'success':''}">${cue?`<div class="cue">${cue}</div>`:''}
+    <div class="panel board ${counting?'counting':''} ${completed?'success':''}">${cue?`<div class="cue">${cue}</div>`:''}
       <div class="actions">${items}</div>
+      ${counting?`<div class="check-row">
+        ${btn('removeBtn',icon('minus')+t('remove'),'take-out',t('remove'),completed||placed<=(current().start??0))}
+        ${btn('submitBtn',icon('ok')+t('submit'),'confirm-count',t('submit'),completed)}
+      </div>`:''}
       <div id="feedback" aria-live="polite">${feedbackKey?icon(completed?'ok':'again')+feedback():''}</div>${completed?shower():''}</div></section>`
 }
 function result(){
@@ -141,6 +157,7 @@ function idle(){
   idleTimer=setTimeout(()=>{
     if(r.hint&&r.compare)audio.playFeedback('hint')
     else if(r.hint&&r.share)audio.playFeedback('rejected')
+    else if(!r.compare&&!r.share&&r.placed>(current().start??0))audio.playFeedback('checkHint')
     else prompt()
     app.querySelector(r.hint?'.glow':'.actions')?.classList.add('pulse')
   },10000)
@@ -167,16 +184,16 @@ function advance(){
   go('result',r)
 }
 function respond(){
-  const {mode,placed,side,completed,share,compare}=r
-  const {target,start,left,right}=current()
+  const {placed,side,completed,share,compare}=r
+  const {left,right}=current()
   if(compare){
     audio.playFeedback(r.hint?'hint':(completed?'correct':'wrong')+left+'-'+right)
   }else if(share){
     if(feedbackKey==='rejected')audio.playFeedback('rejected')
     else if(completed)audio.playFeedback('shared'+share.left)
     else audio.playFeedback(side+share[side])
-  }else if(completed){
-    audio.playFeedback('n'+placed,mode==='fill'?'filled'+(target-start):'done-'+mode+placed)
+  }else if(feedbackKey){
+    audio.playFeedback(feedbackKey)
   }else audio.speakNumber(placed)
   if(!feedbackKey||completed)audio.sound(completed?'success':'tap')
 }
@@ -185,7 +202,8 @@ function act(id){
   frame=true
   requestAnimationFrame(()=>{frame=false})
   const side=id.split('-')[1]
-  const result=applyAction(r,current(),{type:r.share?'share':r.compare?'choose':'add',side})
+  const type=r.share?'share':r.compare?'choose':({fruitButton:'add',removeBtn:'remove',submitBtn:'submit'})[id]
+  const result=applyAction(r,current(),{type,side})
   r=result.round
   feedbackKey=result.feedbackKey
   render()
@@ -226,21 +244,22 @@ app.addEventListener('click',event=>{
   const id=b.id
   if(id.startsWith('orchard-')){
     const [,fruit,extra]=id.split('-')
-    return go('demo',createRound(fruit,extra||'base'))
+    return go('demo',startGroup(fruit,extra||'base'))
   }
   switch(id){
     case 'startBtn':case 'gardenBtn':return go('map')
     case 'backBtn':return go(screen==='map'?'welcome':'map')
     case 'homeBtn':return go('welcome')
-    case 'nextOrchardBtn':return go('demo',createRound(nextOrchard().id))
-    case 'retryBtn':return go('play',createRound(r.orchardId,r.group))
+    case 'nextOrchardBtn':return go('demo',startGroup(nextOrchard().id))
+    case 'retryBtn':return go('play',startGroup(r.orchardId,r.group))
     case 'demoDoneBtn':return go('play',r)
     case 'promptAudioBtn':prompt();idle();return
     case 'parentBtn':case 'cancelBtn':return modal('parent')
     case 'closeBtn':return modal('')
     case 'resetBtn':return modal('confirm')
     case 'clearBtn':
-      try{localStorage.removeItem(key)}catch{}
+      firstTasks={}
+      try{localStorage.removeItem(key);localStorage.removeItem(orderKey)}catch{}
       save=initialSave()
       audio.setLanguage(save.lang)
       audio.setMuted(false)
